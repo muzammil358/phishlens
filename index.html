@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PhishLens - Phishing Command Center</title>
+    <meta
+      name="description"
+      content="A hackathon-ready phishing detection, reporting, and cyber awareness website."
+    />
+    <link rel="icon" href="assets/phishlens-mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Application header">
+      <a class="brand" href="#analyzer" aria-label="PhishLens home">
+        <img src="assets/phishlens-mark.svg" alt="" width="40" height="40" />
+        <span>
+          <strong>PhishLens</strong>
+          <small>Threat signal checker</small>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#quiz">Quiz</a>
+        <button class="icon-button compact" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="workbench" id="analyzer" aria-labelledby="app-title">
+        <div class="intro-layout">
+          <div class="intro">
+            <p class="eyebrow">Cybersecurity hackathon build</p>
+            <h1 id="app-title">Phishing command center</h1>
+            <p class="lead">
+              Analyze suspicious links, emails, and SMS with explainable signals, live triage,
+              and response-ready reporting.
+            </p>
+            <div class="team-credit" aria-label="Project credits">
+              <p class="team-credit-label">Built by</p>
+              <div class="team-members">
+                <span>Mohammed Muzammil</span>
+                <span>Syed Nakheel Ahamed</span>
+                <span>Syed Kabir Hydri</span>
+              </div>
+              <span class="team-credit-dept">Students of DCET ECE/ETE Dept</span>
+            </div>
+          </div>
+          <div class="signal-overview" aria-label="Detection coverage">
+            <div>
+              <span class="status-dot"></span>
+              <strong>URL intelligence</strong>
+              <small>Domain, path, protocol</small>
+            </div>
+            <div>
+              <span class="status-dot amber"></span>
+              <strong>Language signals</strong>
+              <small>Urgency, money, credential asks</small>
+            </div>
+            <div>
+              <span class="status-dot coral"></span>
+              <strong>Report workflow</strong>
+              <small>Copy, export, response checklist</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <section class="tool-panel" aria-labelledby="input-title">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Analyzer</p>
+                <h2 id="input-title">Scan input</h2>
+              </div>
+              <div class="mode-tabs" role="tablist" aria-label="Analyzer mode">
+                <button class="mode-tab is-active" type="button" data-mode="url" role="tab" aria-selected="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.6 13.4a1.9 1.9 0 0 1 0-2.8l2.3-2.3a2 2 0 0 1 2.8 2.8l-.8.8" />
+                    <path d="M13.4 10.6a1.9 1.9 0 0 1 0 2.8l-2.3 2.3a2 2 0 0 1-2.8-2.8l.8-.8" />
+                  </svg>
+                  URL
+                </button>
+                <button class="mode-tab" type="button" data-mode="message" role="tab" aria-selected="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6.8A2.8 2.8 0 0 1 6.8 4h10.4A2.8 2.8 0 0 1 20 6.8v8.4a2.8 2.8 0 0 1-2.8 2.8H8l-4 2v-13.2Z" />
+                    <path d="M7 8.5h10M7 12h7" />
+                  </svg>
+                  Email/SMS
+                </button>
+              </div>
+            </div>
+
+            <div class="scan-options">
+              <label class="select-field" for="sample-select">
+                <span>Scenario</span>
+                <select id="sample-select">
+                  <option value="credential">Credential phish</option>
+                  <option value="bank">Banking SMS</option>
+                  <option value="invoice">Invoice malware</option>
+                  <option value="shortener">Shortened link</option>
+                  <option value="clean">Clean reference</option>
+                </select>
+              </label>
+              <label class="range-field" for="sensitivity">
+                <span>Sensitivity <strong id="sensitivity-value">Balanced</strong></span>
+                <input id="sensitivity" type="range" min="0" max="2" step="1" value="1" />
+              </label>
+            </div>
+
+            <label class="field-label" for="scan-input" id="scan-label">Suspicious URL</label>
+            <textarea
+              id="scan-input"
+              spellcheck="false"
+              aria-describedby="input-hint"
+            >https://secure-paypa1-login.com.verify-user-alert.ru/account/confirm?session=winner</textarea>
+            <p id="input-hint" class="hint">Credential phish sample loaded.</p>
+
+            <div class="toggle-row" aria-label="Scan options">
+              <label class="switch">
+                <input id="auto-scan" type="checkbox" checked />
+                <span aria-hidden="true"></span>
+                <strong>Live scan</strong>
+              </label>
+              <label class="switch">
+                <input id="brand-watch" type="checkbox" checked />
+                <span aria-hidden="true"></span>
+                <strong>Brand watch</strong>
+              </label>
+              <label class="switch">
+                <input id="strict-tld" type="checkbox" checked />
+                <span aria-hidden="true"></span>
+                <strong>Strict TLD</strong>
+              </label>
+              <label class="switch">
+                <input id="shortener-watch" type="checkbox" checked />
+                <span aria-hidden="true"></span>
+                <strong>Short links</strong>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button class="primary-button" id="analyze-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 4.5 6.2v5.6c0 4.2 3 7.8 7.5 9.2 4.5-1.4 7.5-5 7.5-9.2V6.2L12 3Z" />
+                  <path d="m9 12 2 2 4-5" />
+                </svg>
+                Analyze
+              </button>
+              <button class="icon-button" id="sample-button" type="button" aria-label="Load selected scenario" title="Load selected scenario">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 4h9l5 5v11H5V4Z" />
+                  <path d="M14 4v5h5M8 13h8M8 16h5" />
+                </svg>
+              </button>
+              <button class="icon-button" id="clear-button" type="button" aria-label="Clear input" title="Clear input">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 7h14M9 7V5h6v2M8 10v8M12 10v8M16 10v8" />
+                  <path d="M7 7 8 21h8l1-14" />
+                </svg>
+              </button>
+              <button class="icon-button" id="copy-report" type="button" aria-label="Copy report" title="Copy report">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 9h10v10H9V9Z" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+              </button>
+              <button class="icon-button" id="export-report" type="button" aria-label="Export JSON report" title="Export JSON report">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 19h14" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="signal-strip" id="signal-strip" aria-label="Active detectors">
+              <span>domain</span>
+              <span>urgency</span>
+              <span>spoofing</span>
+              <span>credential ask</span>
+            </div>
+          </section>
+
+          <section class="result-panel" aria-labelledby="result-title" aria-live="polite">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Result</p>
+                <h2 id="result-title">Risk score</h2>
+              </div>
+              <span class="risk-badge" id="risk-badge">High risk</span>
+            </div>
+
+            <div class="score-layout">
+              <div class="score-ring" id="score-ring" style="--score: 0.86" aria-label="Risk score">
+                <span id="score-value">86</span>
+                <small>/100</small>
+              </div>
+              <div class="result-copy">
+                <h3 id="risk-title">Likely phishing attempt</h3>
+                <p id="risk-summary">
+                  This input combines brand spoofing, a suspicious domain, and account pressure.
+                </p>
+                <div class="confidence-line">
+                  <span>Confidence</span>
+                  <strong id="confidence-value">88%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="meter" aria-hidden="true">
+              <span id="meter-fill"></span>
+            </div>
+
+            <div class="warning-preview" id="warning-preview">
+              <div class="browser-bar">
+                <span></span>
+                <span></span>
+                <span></span>
+                <strong id="preview-host">secure-paypa1-login.com.verify-user-alert.ru</strong>
+              </div>
+              <h3 id="preview-title">Browser warning preview</h3>
+              <p id="preview-summary">Credentials and brand signals make this a high-risk destination.</p>
+            </div>
+
+            <div class="detail-grid" aria-label="Technical scan details">
+              <div>
+                <span>Host</span>
+                <strong id="detail-host">Unknown</strong>
+              </div>
+              <div>
+                <span>Protocol</span>
+                <strong id="detail-protocol">Unknown</strong>
+              </div>
+              <div>
+                <span>Links</span>
+                <strong id="detail-links">0</strong>
+              </div>
+              <div>
+                <span>Top signal</span>
+                <strong id="detail-top-signal">None</strong>
+              </div>
+            </div>
+
+            <div class="result-columns">
+              <div>
+                <h3>Warning signs</h3>
+                <ul class="signal-list" id="signals-list"></ul>
+              </div>
+              <div>
+                <h3>Safer next step</h3>
+                <ul class="action-list" id="actions-list"></ul>
+              </div>
+            </div>
+
+            <details class="links-panel">
+              <summary>Detected links and evidence</summary>
+              <ul id="detected-links"></ul>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section class="band" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Local reports</p>
+            <h2 id="dashboard-title">Threat dashboard</h2>
+          </div>
+          <div class="section-actions">
+            <div class="filter-tabs" aria-label="History filter">
+              <button class="filter-tab is-active" type="button" data-filter="all">All</button>
+              <button class="filter-tab" type="button" data-filter="high">High</button>
+              <button class="filter-tab" type="button" data-filter="medium">Medium</button>
+              <button class="filter-tab" type="button" data-filter="low">Low</button>
+            </div>
+            <button class="ghost-button" id="export-history" type="button">Export CSV</button>
+            <button class="ghost-button" id="reset-dashboard" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="stat-card">
+            <span>Total scans</span>
+            <strong id="total-scans">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>High risk</span>
+            <strong id="high-risk-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Average risk</span>
+            <strong id="average-risk">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Common signal</span>
+            <strong id="common-signal">None yet</strong>
+          </article>
+          <article class="stat-card">
+            <span>Last scan</span>
+            <strong id="last-scan">Ready</strong>
+          </article>
+        </div>
+
+        <div class="mix-bar" aria-label="Risk mix">
+          <span id="mix-low"></span>
+          <span id="mix-medium"></span>
+          <span id="mix-high"></span>
+        </div>
+
+        <div class="timeline" id="history-list" aria-label="Recent scan history"></div>
+      </section>
+
+      <section class="band" id="playbook" aria-labelledby="playbook-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Response</p>
+            <h2 id="playbook-title">Incident playbook</h2>
+          </div>
+          <span class="quiz-score" id="playbook-progress">0 / 5</span>
+        </div>
+
+        <div class="playbook-layout">
+          <div class="checklist" id="playbook-list">
+            <label>
+              <input type="checkbox" />
+              <span>Capture sender, URL, timestamp, and screenshot evidence.</span>
+            </label>
+            <label>
+              <input type="checkbox" />
+              <span>Do not reply, click, download, or enter credentials.</span>
+            </label>
+            <label>
+              <input type="checkbox" />
+              <span>Open the real service from a saved bookmark or official app.</span>
+            </label>
+            <label>
+              <input type="checkbox" />
+              <span>Report the message to IT, platform abuse, or the email provider.</span>
+            </label>
+            <label>
+              <input type="checkbox" />
+              <span>Change password and revoke sessions if credentials were entered.</span>
+            </label>
+          </div>
+          <div class="report-note">
+            <h3>Prepared report note</h3>
+            <p id="report-note-text">
+              Run a scan to generate a short report note for your demo or incident handoff.
+            </p>
+            <button class="primary-button" id="copy-note" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 9h10v10H9V9Z" />
+                <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+              </svg>
+              Copy note
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band quiz-band" id="quiz" aria-labelledby="quiz-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Practice</p>
+            <h2 id="quiz-title">Spot the phishing clue</h2>
+          </div>
+          <div class="section-actions">
+            <span class="quiz-score" id="quiz-streak">Streak 0</span>
+            <span class="quiz-score" id="quiz-score">0 / 0</span>
+            <button class="ghost-button" id="reset-quiz" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress" aria-hidden="true">
+          <span id="quiz-progress-fill"></span>
+        </div>
+
+        <div class="quiz-layout">
+          <article class="quiz-card">
+            <p class="scenario-label" id="scenario-label">Scenario 1</p>
+            <h3 id="quiz-question">Loading question</h3>
+            <div class="answer-grid" id="answer-grid"></div>
+            <p class="feedback" id="quiz-feedback"></p>
+            <button class="primary-button" id="next-question" type="button">Next</button>
+          </article>
+          <aside class="tips-panel" aria-label="Quick phishing checklist">
+            <h3>Quick checklist</h3>
+            <ul>
+              <li>Open the real site from a saved bookmark.</li>
+              <li>Check the domain before trusting the brand name.</li>
+              <li>Be careful with urgent account or payment threats.</li>
+              <li>Never share passwords, OTPs, or recovery codes in a form from a link.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <span>PhishLens hackathon prototype</span>
+      <span>Mohammed Muzammil | Syed Nakheel Ahamed | Syed Kabir Hydri | DCET ECE/ETE Dept</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

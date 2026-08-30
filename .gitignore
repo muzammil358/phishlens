@@ -1,0 +1,11 @@
+# Local dependencies and build artifacts
+node_modules/
+tmp/
+outputs/
+
+# Deployment tool metadata
+.vercel/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
